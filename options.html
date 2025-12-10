@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки SecurityGuard</title>
+    <link rel="stylesheet" href="options.css">
+    <link rel="icon" href="icons/icon16.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Настройки SecurityGuard</h1>
+            <p class="subtitle">Настройте параметры защиты от фишинга и майнинга</p>
+        </header>
+
+        <main>
+            <!-- Основные настройки -->
+            <section class="section">
+                <h2>Основные настройки</h2>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <span class="setting-title">Уровень защиты</span>
+                        <span class="setting-description">Определяет, насколько строгим будет анализ сайтов</span>
+                    </label>
+                    <div class="setting-control">
+                        <select id="protectionLevel">
+                            <option value="low">Низкий (минимальные проверки)</option>
+                            <option value="medium" selected>Средний (рекомендуется)</option>
+                            <option value="high">Высокий (максимальные проверки)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="autoScan">
+                        <span class="setting-title">Автоматическое сканирование</span>
+                        <span class="setting-description">Автоматически проверять каждый загружаемый сайт</span>
+                    </label>
+                </div>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="highlightLinks" checked>
+                        <span class="setting-title">Подсветка опасных ссылок</span>
+                        <span class="setting-description">Подсвечивать подозрительные ссылки на странице</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Настройки уведомлений -->
+            <section class="section">
+                <h2>Уведомления</h2>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="enableNotifications" checked>
+                        <span class="setting-title">Показывать уведомления</span>
+                        <span class="setting-description">Показывать предупреждения об опасных сайтах</span>
+                    </label>
+                </div>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="notificationCooldown" checked>
+                        <span class="setting-title">Не показывать повторные уведомления</span>
+                        <span class="setting-description">Не показывать уведомления для одного сайта чаще чем раз в 5 минут</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Настройки проверок -->
+            <section class="section">
+                <h2>Типы проверок</h2>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="checkPhishing" checked>
+                        <span class="setting-title">Проверка на фишинг</span>
+                        <span class="setting-description">Обнаружение поддельных сайтов и мошеннических ссылок</span>
+                    </label>
+                </div>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="checkMining" checked>
+                        <span class="setting-title">Проверка на майнинг</span>
+                        <span class="setting-description">Обнаружение скрытого майнинга криптовалют</span>
+                    </label>
+                </div>
+
+                <div class="setting">
+                    <label class="setting-label">
+                        <input type="checkbox" id="showTips" checked>
+                        <span class="setting-title">Показывать советы по безопасности</span>
+                        <span class="setting-description">Показывать полезные советы в интерфейсе расширения</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Статистика -->
+            <section class="section">
+                <h2>Статистика</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalScanned">0</div>
+                        <div class="stat-label">Просканировано сайтов</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="threatsFound">0</div>
+                        <div class="stat-label">Обнаружено угроз</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value" id="blockedCount">0</div>
+                        <div class="stat-label">Заблокировано угроз</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="resetStats" class="btn-secondary">Сбросить статистику</button>
+                </div>
+            </section>
+
+            <!-- Кнопки действий -->
+            <section class="section action-buttons">
+                <button id="saveBtn" class="btn-primary">Сохранить настройки</button>
+                <button id="resetBtn" class="btn-secondary">Сбросить настройки</button>
+                <button id="backBtn" class="btn-tertiary">Назад к расширению</button>
+            </section>
+
+            <!-- Информация о расширении -->
+            <section class="section info-section">
+                <h2>Информация</h2>
+                <div class="info-content">
+                    <p><strong>Версия:</strong> <span id="version">2.1.0</span></p>
+                    <p><strong>Автор:</strong> SecurityGuard Team</p>
+                    <p><strong>Описание:</strong> Защита от фишинга и майнинга с интеллектуальным анализом безопасности</p>
+                    <p><strong>Критериев анализа:</strong> 50+ эвристических правил</p>
+                    <p class="disclaimer">⚠️ Это расширение не заменяет полноценный антивирус. Всегда соблюдайте осторожность в интернете.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

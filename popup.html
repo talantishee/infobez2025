@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurityGuard - Защита от фишинга и майнинга</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="icon" href="icons/icon16.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>🛡️ SecurityGuard</h1>
+            <div class="status-indicator" id="statusIndicator"></div>
+        </div>
+
+        <!-- Информация о сайте -->
+        <div class="site-info">
+            <h3>Текущий сайт</h3>
+            <div id="currentSite" class="current-site">Загрузка...</div>
+            <div id="protocolInfo" class="protocol-info">Проверка протокола...</div>
+        </div>
+
+        <!-- Оценка безопасности -->
+        <div class="score-section">
+            <div class="score-header">
+                <h3>Оценка безопасности</h3>
+                <div class="score-badge" id="scoreBadge">--/100</div>
+            </div>
+            <div class="score-circle" id="scoreCircle">
+                <span id="scoreValue">--</span>
+            </div>
+            <div id="scoreDescription" class="score-description">Выполняется анализ...</div>
+
+            <div class="score-details">
+                <div class="detail-item">
+                    <span>HTTPS</span>
+                    <span id="httpsStatus" class="status-checking">...</span>
+                </div>
+                <div class="detail-item">
+                    <span>Подозрительные ссылки</span>
+                    <span id="linksCount">0</span>
+                </div>
+                <div class="detail-item">
+                    <span>Майнинг</span>
+                    <span id="miningStatus" class="status-checking">...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Угрозы -->
+        <div class="threats-section">
+            <div class="section-header">
+                <h3>Обнаруженные угрозы</h3>
+                <span class="threats-count" id="threatsCount">0</span>
+            </div>
+            <div class="threats-list-container">
+                <ul id="threatsList">
+                    <li>Выполняется анализ...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Опасные ссылки -->
+        <div class="links-section">
+            <div class="section-header">
+                <h3>Подозрительные ссылки</h3>
+                <span class="links-count" id="linksCountBadge">0</span>
+            </div>
+            <div class="links-list" id="linksList">
+                <div class="no-links">Выполняется анализ ссылок...</div>
+            </div>
+        </div>
+
+        <!-- Детали майнинга -->
+        <div class="mining-section">
+            <div class="section-header">
+                <h3>Детекция майнинга</h3>
+                <span class="mining-status" id="miningStatusBadge">Нет</span>
+            </div>
+            <div class="mining-details" id="miningDetails">
+                <div class="mining-item mining-safe">
+                    <span class="mining-check">✅</span>
+                    <span>Признаков майнинга не обнаружено</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Критерии оценки -->
+        <div class="criteria-section">
+            <h3>Критерии оценки</h3>
+            <div class="criteria-grid">
+                <div class="criterion">
+                    <div class="criterion-icon">🔒</div>
+                    <div class="criterion-info">
+                        <div class="criterion-title">HTTPS</div>
+                        <div id="httpsScore" class="criterion-value">0 баллов</div>
+                    </div>
+                </div>
+                <div class="criterion">
+                    <div class="criterion-icon">🎣</div>
+                    <div class="criterion-info">
+                        <div class="criterion-title">Фишинг</div>
+                        <div id="phishingScore" class="criterion-value">0 баллов</div>
+                    </div>
+                </div>
+                <div class="criterion">
+                    <div class="criterion-icon">⚡</div>
+                    <div class="criterion-info">
+                        <div class="criterion-title">Майнинг</div>
+                        <div id="miningScore" class="criterion-value">0 баллов</div>
+                    </div>
+                </div>
+                <div class="criterion">
+                    <div class="criterion-icon">🌐</div>
+                    <div class="criterion-info">
+                        <div class="criterion-title">Домен</div>
+                        <div id="domainScore" class="criterion-value">0 баллов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Совет по безопасности -->
+        <div class="tip-section">
+            <h3>💡 Совет по безопасности</h3>
+            <div id="safetyTip" class="safety-tip">
+                Всегда проверяйте адрес сайта перед вводом пароля!
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="actions">
+            <button id="rescanBtn">
+                <span class="btn-icon">🔄</span>
+                <span>Пересканировать</span>
+            </button>
+            <button id="exportBtn">
+                <span class="btn-icon">📊</span>
+                <span>Экспорт отчета</span>
+            </button>
+            <button id="optionsBtn">
+                <span class="btn-icon">⚙️</span>
+                <span>Настройки</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Стили для подсветки опасных ссылок */
+a.sg-danger-high {
+    outline: 3px solid #e74c3c !important;
+    outline-offset: 2px !important;
+    background-color: rgba(231, 76, 60, 0.1) !important;
+    border-radius: 4px !important;
+    position: relative !important;
+    animation: sg-pulse-red 2s infinite;
+}
+
+a.sg-danger-medium {
+    outline: 2px solid #f39c12 !important;
+    outline-offset: 2px !important;
+    background-color: rgba(243, 156, 18, 0.1) !important;
+    border-radius: 4px !important;
+}
+
+a.sg-danger-low {
+    outline: 1px solid #f1c40f !important;
+    outline-offset: 1px !important;
+    background-color: rgba(241, 196, 15, 0.1) !important;
+    border-radius: 3px !important;
+}
+
+@keyframes sg-pulse-red {
+    0%, 100% { outline-color: #e74c3c; }
+    50% { outline-color: #ff6b6b; }
+}
+
+/* Стили для тултипов */
+.sg-link-tooltip {
+    position: absolute;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    max-width: 300px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    animation: sg-fade-in 0.2s;
+}
+
+.sg-tooltip-header {
+    padding: 10px 15px;
+    color: white;
+    border-radius: 6px 6px 0 0;
+    font-weight: bold;
+}
+
+.sg-tooltip-body {
+    padding: 15px;
+}
+
+.sg-tooltip-section {
+    margin-bottom: 10px;
+}
+
+.sg-tooltip-section:last-child {
+    margin-bottom: 0;
+}
+
+.sg-tooltip-section ul {
+    margin: 5px 0 0 20px;
+    padding: 0;
+}
+
+.sg-tooltip-section li {
+    margin-bottom: 3px;
+    color: #d32f2f;
+}
+
+@keyframes sg-fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Стили для предупреждения страницы */
+.sg-page-warning {
+    animation: sg-slide-in 0.5s;
+}
+
+@keyframes sg-slide-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
